@@ -2,7 +2,7 @@
 local socket = require("socket")
 
 local host = "127.0.0.1"
-local port = 8888
+local port = tonumber(os.getenv("FCEUX_PORT")) or 8888
 
 local lines_log = {}
 local MAX_LINES = 9
@@ -147,6 +147,23 @@ while true do
             end
         end
         client:send(table.concat(out))
+
+    elseif line:sub(1, 11) == "SCREENSHOT:" then
+      local path = line:sub(12)
+      local ok, err = pcall(function() gui.savescreenshot(path) end)
+      if ok then
+        client:send("OK\n")
+      else
+        screen_log("[SCREENSHOT ERROR] " .. tostring(err))
+        client:send("ERR\n")
+      end
+
+    elseif line:sub(1, 5) == "FREE:" then
+      local n = tonumber(line:sub(6)) or 1
+      for i = 1, n do
+        emu.frameadvance()
+      end
+      client:send("OK\n")
 
     elseif line:sub(1, 5) == "PADS:" then
         local mask = tonumber(line:sub(6))

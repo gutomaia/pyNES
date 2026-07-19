@@ -131,6 +131,14 @@ class FCEUXRunner:
         # print(self.conn.recv(4))
         # assert self.conn.recv(4) == b'ACK\n'
 
+    def load_rom(self, rom_bytes):
+        """Loads a different ROM into the running FCEUX instance."""
+        prg = rom_bytes[HEADER_SIZE : HEADER_SIZE + PRG_SIZE]
+        self.nmi_vector = prg[0x3FFA] | (prg[0x3FFB] << 8)
+        self.conn.sendall(f"LOAD:{len(rom_bytes)}\n".encode())
+        self.conn.sendall(rom_bytes)
+        assert self.conn.recv(4) == b'ACK\n'
+
     def close_fceux(self):
         """Safely tears down the client socket connection and kills the FCEUX process."""
         if self.conn:
@@ -200,6 +208,20 @@ class FCEUXRunner:
     def run_reset(self):
         """Runs the RESET vector execution block until the main loop parks."""
         self._run()
+
+    def screenshot(self, path):
+        """Saves a PNG screenshot of the current frame."""
+        self.conn.sendall(f"SCREENSHOT:{path}\n".encode())
+        status = self.conn.recv(10).decode().strip()
+        if status != 'OK':
+            raise RuntimeError('screenshot failed')
+
+    def advance_frames(self, frames):
+        """Advances frames naturally without forcing an NMI."""
+        self.conn.sendall(f"FREE:{frames}\n".encode())
+        status = self.conn.recv(10).decode().strip()
+        if status != 'OK':
+            raise RuntimeError('advance_frames failed')
 
     def run_frames(self, frames):
         """Advances whole frames synchronously by force injecting NMIs."""
