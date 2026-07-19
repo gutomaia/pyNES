@@ -152,15 +152,18 @@ while true do
         local mask = tonumber(line:sub(6))
         screen_log(string.format("[INPUT] Applying controller mask: bitmask 0x%02X", mask))
         
+        -- NES controller byte layout (same as neslib pad_poll):
+        -- bit 7 = A, 6 = B, 5 = Select, 4 = Start,
+        -- bit 3 = Up, 2 = Down, 1 = Left, 0 = Right
         local buttons = {
-            A      = bit.band(mask, 0x01) ~= 0,
-            B      = bit.band(mask, 0x02) ~= 0,
-            Select = bit.band(mask, 0x04) ~= 0,
-            Start  = bit.band(mask, 0x08) ~= 0,
-            Up     = bit.band(mask, 0x10) ~= 0,
-            Down   = bit.band(mask, 0x20) ~= 0,
-            Left   = bit.band(mask, 0x40) ~= 0,
-            Right  = bit.band(mask, 0x80) ~= 0
+            A      = bit.band(mask, 0x80) ~= 0,
+            B      = bit.band(mask, 0x40) ~= 0,
+            Select = bit.band(mask, 0x20) ~= 0,
+            Start  = bit.band(mask, 0x10) ~= 0,
+            Up     = bit.band(mask, 0x08) ~= 0,
+            Down   = bit.band(mask, 0x04) ~= 0,
+            Left   = bit.band(mask, 0x02) ~= 0,
+            Right  = bit.band(mask, 0x01) ~= 0
         }
         joypad.set(1, buttons)
         client:send("ACK\n")

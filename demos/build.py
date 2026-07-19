@@ -26,7 +26,7 @@ def find_demos():
         if '__pycache__' in root:
             continue
         for name in sorted(files):
-            if name.endswith('.py') and name != 'build.py':
+            if name.endswith('.py') and name != 'build.py' and not name.startswith('test_'):
                 yield os.path.join(root, name)
 
 
