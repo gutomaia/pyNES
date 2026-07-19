@@ -50,19 +50,6 @@ FLIP_BIT = 64     # OAM horizontal flip (bit 6)
 
 player_idle_0_tl = tile(
     [
-        '      11',
-        '     113',
-        '    1111',
-        '   11111',
-        '   11111',
-        '    1111',
-        '     122',
-        '     222',
-    ]
-)
-
-player_idle_0_tr = tile(
-    [
         '11      ',
         '311     ',
         '1111    ',
@@ -74,7 +61,33 @@ player_idle_0_tr = tile(
     ]
 )
 
+player_idle_0_tr = tile(
+    [
+        '      11',
+        '     113',
+        '    1111',
+        '   11111',
+        '   11111',
+        '    1111',
+        '     122',
+        '     222',
+    ]
+)
+
 player_idle_0_bl = tile(
+    [
+        '222     ',
+        '2222    ',
+        '2222    ',
+        '222     ',
+        '33      ',
+        '33      ',
+        '33      ',
+        '33      ',
+    ]
+)
+
+player_idle_0_br = tile(
     [
         '     222',
         '    2222',
@@ -87,20 +100,20 @@ player_idle_0_bl = tile(
     ]
 )
 
-player_idle_0_br = tile(
+player_idle_1_tl = tile(
     [
-        '222     ',
+        '11      ',
+        '311     ',
+        '1111    ',
+        '11111   ',
+        '11111   ',
+        '1111    ',
+        '221     ',
         '2222    ',
-        '2222    ',
-        '222     ',
-        '33      ',
-        '33      ',
-        '33      ',
-        '33      ',
     ]
 )
 
-player_idle_1_tl = tile(
+player_idle_1_tr = tile(
     [
         '      11',
         '     113',
@@ -113,20 +126,20 @@ player_idle_1_tl = tile(
     ]
 )
 
-player_idle_1_tr = tile(
+player_idle_1_bl = tile(
     [
-        '11      ',
-        '311     ',
-        '1111    ',
-        '11111   ',
-        '11111   ',
-        '1111    ',
-        '221     ',
         '2222    ',
+        '22222   ',
+        '22222   ',
+        '2222    ',
+        '33      ',
+        '33      ',
+        '33      ',
+        '33      ',
     ]
 )
 
-player_idle_1_bl = tile(
+player_idle_1_br = tile(
     [
         '    2222',
         '   22222',
@@ -139,33 +152,7 @@ player_idle_1_bl = tile(
     ]
 )
 
-player_idle_1_br = tile(
-    [
-        '2222    ',
-        '22222   ',
-        '22222   ',
-        '2222    ',
-        '33      ',
-        '33      ',
-        '33      ',
-        '33      ',
-    ]
-)
-
 player_run_0_tl = tile(
-    [
-        '      11',
-        '     113',
-        '    1111',
-        '   11111',
-        '   11111',
-        '    1111',
-        '     122',
-        '     222',
-    ]
-)
-
-player_run_0_tr = tile(
     [
         '11      ',
         '311     ',
@@ -178,7 +165,33 @@ player_run_0_tr = tile(
     ]
 )
 
+player_run_0_tr = tile(
+    [
+        '      11',
+        '     113',
+        '    1111',
+        '   11111',
+        '   11111',
+        '    1111',
+        '     122',
+        '     222',
+    ]
+)
+
 player_run_0_bl = tile(
+    [
+        '222     ',
+        '2222    ',
+        '2222    ',
+        '222     ',
+        '3       ',
+        '3       ',
+        '3       ',
+        '3       ',
+    ]
+)
+
+player_run_0_br = tile(
     [
         '     222',
         '    2222',
@@ -191,33 +204,7 @@ player_run_0_bl = tile(
     ]
 )
 
-player_run_0_br = tile(
-    [
-        '222     ',
-        '2222    ',
-        '2222    ',
-        '222     ',
-        '3       ',
-        '3       ',
-        '3       ',
-        '3       ',
-    ]
-)
-
 player_run_1_tl = tile(
-    [
-        '      11',
-        '     113',
-        '    1111',
-        '   11111',
-        '   11111',
-        '    1111',
-        '     122',
-        '     222',
-    ]
-)
-
-player_run_1_tr = tile(
     [
         '11      ',
         '311     ',
@@ -230,20 +217,20 @@ player_run_1_tr = tile(
     ]
 )
 
-player_run_1_bl = tile(
+player_run_1_tr = tile(
     [
+        '      11',
+        '     113',
+        '    1111',
+        '   11111',
+        '   11111',
+        '    1111',
+        '     122',
         '     222',
-        '    2222',
-        '    2222',
-        '     222',
-        '      33',
-        '      33',
-        '     333',
-        '     333',
     ]
 )
 
-player_run_1_br = tile(
+player_run_1_bl = tile(
     [
         '222     ',
         '2222    ',
@@ -256,20 +243,20 @@ player_run_1_br = tile(
     ]
 )
 
-player_run_2_tl = tile(
+player_run_1_br = tile(
     [
-        '      11',
-        '     113',
-        '    1111',
-        '   11111',
-        '   11111',
-        '    1111',
-        '     122',
         '     222',
+        '    2222',
+        '    2222',
+        '     222',
+        '      33',
+        '      33',
+        '     333',
+        '     333',
     ]
 )
 
-player_run_2_tr = tile(
+player_run_2_tl = tile(
     [
         '11      ',
         '311     ',
@@ -282,7 +269,33 @@ player_run_2_tr = tile(
     ]
 )
 
+player_run_2_tr = tile(
+    [
+        '      11',
+        '     113',
+        '    1111',
+        '   11111',
+        '   11111',
+        '    1111',
+        '     122',
+        '     222',
+    ]
+)
+
 player_run_2_bl = tile(
+    [
+        '222     ',
+        '2222    ',
+        '2222    ',
+        '222     ',
+        '33      ',
+        '33      ',
+        '33      ',
+        '33      ',
+    ]
+)
+
+player_run_2_br = tile(
     [
         '     222',
         '    2222',
@@ -295,33 +308,7 @@ player_run_2_bl = tile(
     ]
 )
 
-player_run_2_br = tile(
-    [
-        '222     ',
-        '2222    ',
-        '2222    ',
-        '222     ',
-        '33      ',
-        '33      ',
-        '33      ',
-        '33      ',
-    ]
-)
-
 player_turn_tl = tile(
-    [
-        '      11',
-        '     113',
-        '    1111',
-        '   11111',
-        '   11111',
-        '    1111',
-        '     122',
-        '     222',
-    ]
-)
-
-player_turn_tr = tile(
     [
         '11      ',
         '311     ',
@@ -334,20 +321,20 @@ player_turn_tr = tile(
     ]
 )
 
-player_turn_bl = tile(
+player_turn_tr = tile(
     [
+        '      11',
+        '     113',
+        '    1111',
+        '   11111',
+        '   11111',
+        '    1111',
+        '     122',
         '     222',
-        '    2222',
-        '    2222',
-        '     222',
-        '    3333',
-        '   33   ',
-        '   33333',
-        '   33333',
     ]
 )
 
-player_turn_br = tile(
+player_turn_bl = tile(
     [
         '222     ',
         '2222    ',
@@ -360,20 +347,20 @@ player_turn_br = tile(
     ]
 )
 
-player_jump_tl = tile(
+player_turn_br = tile(
     [
-        '      11',
-        '     113',
-        '    1111',
-        '   11111',
-        '   11111',
-        '    1111',
-        '    1 22',
+        '     222',
         '    2222',
+        '    2222',
+        '     222',
+        '    3333',
+        '   33   ',
+        '   33333',
+        '   33333',
     ]
 )
 
-player_jump_tr = tile(
+player_jump_tl = tile(
     [
         '11      ',
         '311     ',
@@ -386,7 +373,33 @@ player_jump_tr = tile(
     ]
 )
 
+player_jump_tr = tile(
+    [
+        '      11',
+        '     113',
+        '    1111',
+        '   11111',
+        '   11111',
+        '    1111',
+        '    1 22',
+        '    2222',
+    ]
+)
+
 player_jump_bl = tile(
+    [
+        '22      ',
+        '2       ',
+        '2       ',
+        '22      ',
+        '33      ',
+        '33      ',
+        '33      ',
+        '33      ',
+    ]
+)
+
+player_jump_br = tile(
     [
         '    2222',
         '     222',
@@ -399,33 +412,7 @@ player_jump_bl = tile(
     ]
 )
 
-player_jump_br = tile(
-    [
-        '22      ',
-        '2       ',
-        '2       ',
-        '22      ',
-        '33      ',
-        '33      ',
-        '33      ',
-        '33      ',
-    ]
-)
-
 player_fall_tl = tile(
-    [
-        '      11',
-        '     113',
-        '    1111',
-        '   11111',
-        '   11111',
-        '    1111',
-        '     122',
-        '     222',
-    ]
-)
-
-player_fall_tr = tile(
     [
         '11      ',
         '311     ',
@@ -438,20 +425,20 @@ player_fall_tr = tile(
     ]
 )
 
-player_fall_bl = tile(
+player_fall_tr = tile(
     [
+        '      11',
+        '     113',
+        '    1111',
+        '   11111',
+        '   11111',
+        '    1111',
+        '     122',
         '     222',
-        '     222',
-        '     222',
-        '    2222',
-        '    3333',
-        '    33  ',
-        '    3333',
-        '    3333',
     ]
 )
 
-player_fall_br = tile(
+player_fall_bl = tile(
     [
         '222     ',
         '222     ',
@@ -461,6 +448,19 @@ player_fall_br = tile(
         '33      ',
         '33      ',
         '33      ',
+    ]
+)
+
+player_fall_br = tile(
+    [
+        '     222',
+        '     222',
+        '     222',
+        '    2222',
+        '    3333',
+        '    33  ',
+        '    3333',
+        '    3333',
     ]
 )
 
@@ -604,9 +604,9 @@ FLOOR_Y = 184       # row 25 tile top=200; 16x16 sprite top is y=184
 LEFT_BOUND = 8
 RIGHT_BOUND = 240
 
-ACCEL_SUB = 16      # horizontal acceleration (16/256 px/frame^2)
-BRAKE_SUB = 32      # braking / turning rate
-FRICTION_SUB = 8    # friction when no direction is held
+ACCEL_SUB = 32      # horizontal acceleration (32/256 px/frame^2)
+BRAKE_SUB = 80      # braking / turning rate (80/256 px/frame^2)
+FRICTION_SUB = 48   # friction when no direction is held (48/256 px/frame^2)
 MAX_VX = 2          # max horizontal speed integer part
 MAX_VX_SUB = 128    # max horizontal speed fractional part (2.5 px/frame)
 
@@ -1070,7 +1070,7 @@ def frame():
         var_bl = player_fall_bl
         var_br = player_fall_br
 
-    var_attr = 1  # sprite palette 0 for the player
+    var_attr = 0  # sprite palette 0 for the player
     if player_dir == 0:
         # Face left: swap left/right tiles and flip each tile horizontally.
         oam_spr(player_x + 8, player_y, var_tl, var_attr | FLIP_BIT, 0)

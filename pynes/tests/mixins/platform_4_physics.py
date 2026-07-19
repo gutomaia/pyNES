@@ -39,6 +39,13 @@ FALL = 4
 ANIM_SPEED = 10
 TURN_FRAMES = 10
 
+# Tighter controls: faster acceleration, stronger braking and friction.
+ACCEL_SUB = 32
+BRAKE_SUB = 80
+FRICTION_SUB = 48
+MAX_VX = 2
+MAX_VX_SUB = 128
+
 
 def make_state(
     player_x=PLAYER_START_X,
