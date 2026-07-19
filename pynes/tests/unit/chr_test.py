@@ -62,3 +62,15 @@ class EncodeTileTest(TestCase):
     def test_empty_art_encodes_blank(self):
         data = encode_tile(['........'] * 8)
         self.assertEqual(data, bytes(16))
+
+    def test_digit_art_uses_both_bitplanes(self):
+        data = encode_tile(['1230....'] * 8)
+        # Every line is identical. Color 1 sets bit in plane0 only,
+        # color 2 sets plane1 only, color 3 sets both.
+        self.assertEqual(data[0], 0b10100000)  # plane0: colors 1 and 3
+        self.assertEqual(data[8], 0b01100000)  # plane1: colors 2 and 3
+
+    def test_color_three_sets_both_planes(self):
+        data = encode_tile(['3.......'] * 8)
+        self.assertEqual(data[:8], bytes([0b10000000] * 8))
+        self.assertEqual(data[8:], bytes([0b10000000] * 8))
