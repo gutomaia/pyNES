@@ -1,8 +1,13 @@
 """CHR tile encoding for pyNES.
 
-Tiles are defined as 8x8 ASCII art ('#' = pixel) and encoded into
-NES CHR format (two 8-byte bitplanes; monochrome art uses color
-index 1, so plane 1 is empty).
+Tiles are defined as 8x8 ASCII art and encoded into NES CHR format
+(two 8-byte bitplanes, 2 bits per pixel).
+
+Characters:
+  '.' or '0' -> transparent / color 0
+  '#' or '1' -> color 1
+  '2'        -> color 2
+  '3'        -> color 3
 """
 
 TILE_SIZE = 16
@@ -30,13 +35,31 @@ def encode_stage(rows, legend):
     return bytes(data)
 
 
+def _pixel_color(pixel):
+    """Map an ASCII character to a NES color index (0-3)."""
+    if pixel == '#':
+        return 1
+    if pixel == '.':
+        return 0
+    if pixel in '0123':
+        return ord(pixel) - ord('0')
+    return 0
+
+
 def encode_tile(art):
-    """Encode 8x8 ASCII art into a 16-byte CHR tile."""
-    rows = []
+    """Encode 8x8 ASCII art into a 16-byte CHR tile (two bitplanes)."""
+    plane0 = []
+    plane1 = []
     for line in art:
-        byte = 0
+        byte0 = 0
+        byte1 = 0
         for i, pixel in enumerate(line):
-            if pixel == '#':
-                byte |= 0x80 >> i
-        rows.append(byte)
-    return bytes(rows) + bytes(8)
+            color = _pixel_color(pixel)
+            bit = 0x80 >> i
+            if color & 1:
+                byte0 |= bit
+            if color & 2:
+                byte1 |= bit
+        plane0.append(byte0)
+        plane1.append(byte1)
+    return bytes(plane0) + bytes(plane1)
