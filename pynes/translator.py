@@ -1215,6 +1215,13 @@ class PythonTo6502:
         left = node.left
         right = node.right
 
+        # Division and modulo have no 6502 lowering: refuse rather than
+        # fall through and store the left operand as the result
+        if isinstance(node.op, (ast.Div, ast.FloorDiv, ast.Mod)):
+            raise NotImplementedError(
+                f'Operator not supported {type(node.op).__name__}'
+            )
+
         # Handle shift operations
         if isinstance(node.op, ast.LShift):
             # Visit the left operand first
@@ -1801,61 +1808,20 @@ class PythonTo6502:
             raise NotImplementedError('No loop to continue')
 
     def visit_IfExp(self, node):
-        """Handle ternary operators like: x = 2 if y == 1 else 3"""
+        """Handle ternary operators like: x = 2 if y == 1 else 3
+
+        The condition reuses the if-statement branch idiom, so every
+        comparison operator and a bare truthiness test select the same
+        arm CPython would.
+        """
+        else_label = self._generate_label()
         end_label = self._generate_label()
-        false_label = self._generate_label()
 
-        # Visit the test condition
-        if isinstance(node.test, ast.Compare):
-            left = node.test.left
-            ops = node.test.ops
-            comparators = node.test.comparators
-
-            if len(ops) == 1 and len(comparators) == 1:
-                comparator = comparators[0]
-                op = ops[0]
-
-                # Load left value
-                if isinstance(left, ast.Name):
-                    self.output.append(f'LDA {left.id}')
-                elif isinstance(left, ast.Constant):
-                    self.output.append(f'LDA #{left.value}')
-
-                # Compare with right value
-                if isinstance(comparator, ast.Constant):
-                    self.output.append(f'CMP #{comparator.value}')
-                elif isinstance(comparator, ast.Name):
-                    self.output.append(f'CMP {comparator.id}')
-
-                # Branch based on comparison
-                if isinstance(op, ast.Eq):
-                    self.output.append(f'BEQ {false_label}')
-                elif isinstance(op, ast.NotEq):
-                    self.output.append(f'BNE {false_label}')
-                elif isinstance(op, ast.Lt):
-                    self.output.append(f'BCC {false_label}')
-                elif isinstance(op, ast.Gt):
-                    self.output.append(f'BCS {false_label}')
-                elif isinstance(op, ast.GtE):
-                    self.output.append(f'BCC {false_label}')
-                elif isinstance(op, ast.LtE):
-                    self.output.append(f'BCS {false_label}')
-
-        # False case (condition not met)
-        if isinstance(node.orelse, ast.Constant):
-            self.output.append(f'LDA #{node.orelse.value}')
-        elif isinstance(node.orelse, ast.Name):
-            self.output.append(f'LDA {node.orelse.id}')
+        self._branch_if_false(node.test, else_label)
+        self._eval_to_a(node.body)
         self.output.append(f'JMP {end_label}')
-
-        # True case (condition met)
-        self.output.append(f'{false_label}:')
-        if isinstance(node.body, ast.Constant):
-            self.output.append(f'LDA #{node.body.value}')
-        elif isinstance(node.body, ast.Name):
-            self.output.append(f'LDA {node.body.id}')
-
-        # End of if expression
+        self.output.append(f'{else_label}:')
+        self._eval_to_a(node.orelse)
         self.output.append(f'{end_label}:')
 
     def _generate_label(self):
